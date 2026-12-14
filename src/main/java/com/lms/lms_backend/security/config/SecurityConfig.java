@@ -50,6 +50,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         auth -> auth
                                 .requestMatchers("/api/v1/auth/**").permitAll()
+                                .requestMatchers("/error").permitAll()
                                 .requestMatchers("/api/v1/admin/**").hasAuthority("ADMIN")
                                 .requestMatchers("/api/v1/media/**").hasAnyAuthority("LECTURER", "ADMIN")
                                 .requestMatchers("/api/v1/course/**").hasAnyAuthority("STUDENT", "ADMIN")
