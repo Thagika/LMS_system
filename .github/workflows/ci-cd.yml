@@ -37,7 +37,7 @@ jobs:
         run: ./mvnw -B test
 
       - name: Run integration tests (Testcontainers)
-        run: ./mvnw -B verify -DskipUnitTests -Dspring.datasource.driver-class-name=org.postgresql.Driver -Dspring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+        run: ./mvnw -B verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dspring.datasource.driver-class-name=org.postgresql.Driver -Dspring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
 
       - name: Package JAR
         run: ./mvnw -B package -DskipTests

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: lms_backend
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  JWT_SECRET: ${JWT_SECRET}
+  token:
+    expiration-ms: ${TOKEN_EXPIRATION:86400000}
