@@ -15,6 +15,8 @@ CMD ["mvn", "spring-boot:run", "-Dmaven.test.skip=true"]
 
 # --- TARGET: PRODUCTION RELEASE ---
 FROM eclipse-temurin:21-jre-alpine AS production
+
+RUN apk update && apk upgrade --no-cache
 WORKDIR /app
 
 COPY target/*.jar app.jar

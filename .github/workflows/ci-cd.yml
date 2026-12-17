@@ -86,6 +86,7 @@ jobs:
           context: .
           file: ./Dockerfile
           target: production
+          pull: true
           load: true
           push: false
           tags: ${{ steps.meta.outputs.tags }}
