@@ -7,19 +7,12 @@ COPY pom.xml .
 RUN mvn dependency:go-offline
 
 COPY src ./src
+RUN mvn -B clean package -DskipTests
 
-# --- TARGET: LOCAL DEVELOPMENT ---
-FROM builder AS local
-EXPOSE 8080
-CMD ["mvn", "spring-boot:run", "-Dmaven.test.skip=true"]
-
-# --- TARGET: PRODUCTION RELEASE ---
 FROM eclipse-temurin:21-jre-alpine AS production
-
-RUN apk update && apk upgrade --no-cache
 WORKDIR /app
-
-COPY target/*.jar app.jar
-
+RUN addgroup -S app && adduser -S app -G app
+COPY --from=builder /app/target/*.jar /app/app.jar
+USER app
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
